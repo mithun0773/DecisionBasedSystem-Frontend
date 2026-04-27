@@ -1,0 +1,249 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  animation: fadeUp 0.4s ease both;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Status bar */
+.statusBar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.statusDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 8px var(--green);
+  flex-shrink: 0;
+}
+
+.statusText {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  color: var(--green);
+}
+
+.statusLine {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, rgba(34,211,160,0.3), transparent);
+}
+
+/* Card grid */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+/* last card (verdict) full width */
+.grid > div:last-child {
+  grid-column: 1 / -1;
+}
+
+/* Base card */
+.card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.25rem 1.375rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  animation: slideIn 0.35s ease both;
+  transition: border-color 0.2s, transform 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  border-radius: 12px 12px 0 0;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  border-color: var(--border2);
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Color variants */
+.card_accent::before { background: var(--accent); }
+.card_blue::before   { background: #60a5fa; }
+.card_amber::before  { background: var(--amber); }
+.card_red::before    { background: var(--red); }
+.card_green::before  {
+  background: var(--green);
+  box-shadow: 0 0 12px rgba(34,211,160,0.4);
+}
+
+.card_green {
+  border-color: rgba(34,211,160,0.2);
+  background: linear-gradient(135deg, var(--bg2) 60%, rgba(34,211,160,0.04));
+}
+
+/* Card header */
+.cardHeader {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.icon {
+  font-size: 1rem;
+  line-height: 1;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.icon_accent { background: rgba(124,108,250,0.15); color: var(--accent2); }
+.icon_blue   { background: rgba(96,165,250,0.12);  color: #93c5fd; }
+.icon_amber  { background: rgba(245,158,11,0.12);  color: var(--amber); }
+.icon_red    { background: rgba(248,113,113,0.12); color: var(--red); }
+.icon_green  { background: var(--green-dim);        color: var(--green); }
+
+.cardLabel {
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text2);
+}
+
+.cardDesc {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  color: var(--text3);
+  margin-top: 2px;
+}
+
+/* Card content */
+.cardValue {
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  color: var(--text);
+  line-height: 1.7;
+}
+
+/* Verdict card overrides */
+.card_green .cardValue {
+  font-size: 0.9rem;
+  color: #d1fae5;
+}
+
+/* Error card */
+.errorCard {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  background: rgba(248,113,113,0.06);
+  border: 1px solid rgba(248,113,113,0.2);
+  border-radius: 12px;
+  padding: 1.25rem 1.5rem;
+  animation: fadeUp 0.3s ease both;
+}
+
+.errorIcon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(248,113,113,0.15);
+  color: var(--red);
+  font-weight: 700;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.errorTitle {
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: var(--red);
+  margin-bottom: 4px;
+}
+
+.errorMsg {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--text2);
+}
+
+/* Skeleton */
+.skeletonGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.skeletonGrid > div:last-child {
+  grid-column: 1 / -1;
+}
+
+.skeletonCard {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.25rem 1.375rem;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.skeletonLabel {
+  width: 90px;
+  height: 10px;
+  border-radius: 4px;
+  background: var(--bg3);
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+.skeletonLine {
+  width: 100%;
+  height: 9px;
+  border-radius: 4px;
+  background: var(--bg3);
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0%   { opacity: 0.4; }
+  50%  { opacity: 0.8; }
+  100% { opacity: 0.4; }
+}
+
+/* Responsive */
+@media (max-width: 560px) {
+  .grid, .skeletonGrid {
+    grid-template-columns: 1fr;
+  }
+  .grid > div:last-child,
+  .skeletonGrid > div:last-child {
+    grid-column: 1;
+  }
+}
